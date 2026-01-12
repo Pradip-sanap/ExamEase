@@ -1,0 +1,96 @@
+
+
+.myfilters{
+    display:inline-block;
+    margin-right: 10px;
+}
+
+.container {
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1F2544;
+}
+
+.question {
+    background-color: #1F2544;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.question h2 {
+    margin-bottom: 10px;
+}
+
+.question span {
+    font-weight: normal;
+    color: #6c757d;
+}
+
+.options {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.options li {
+    margin-bottom: 10px;
+}
+
+.options input[type="radio"] {
+    display: none;
+}
+
+.options label {
+    padding-left: 30px;
+    position: relative;
+}
+
+.options label:before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #007bff;
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.options input[type="radio"]:checked + label:before {
+    background-color: #007bff;
+}
+
+.correct-answer {
+    color: green;
+    font-weight: bold;
+}
+
+.mycard{
+    background-color: #d4d4d4;
+    color: rgb(0, 0, 0);
+    border-radius: 20px;
+    box-shadow: #1F2544;
+    transition: 0.7s all;
+}
+
+.mybtn{
+    background-color: black;
+    color: wheat;
+    border-radius: 25px;
+    transition: 0.4s all;
+}
+
+.mybtn:hover{
+    background-color: rgb(247, 235, 235);
+    color: rgb(0, 0, 0);
+    border-radius: 25px;
+    border: 2px solid black;
+}

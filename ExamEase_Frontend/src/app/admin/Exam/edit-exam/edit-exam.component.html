@@ -1,0 +1,62 @@
+<nav class="breadcrumbs">
+  <a routerLink="/admin/" class="breadcrumbs__item"
+    ><i class="bi bi-house-door"></i
+  ></a>
+  <a routerLink="/admin/exam" class="breadcrumbs__item">Exam</a>
+  <span class="breadcrumbs__item active" aria-current="page">Edit Exam</span>
+</nav>
+
+<div class="container-fluid pt-4 px-4">
+  <div class="row g-4">
+    <div class="col-sm-12 col-xl-6">
+      <div class="bg-light rounded h-100 p-4">
+        <h3 class="mb-4">Edit Exam</h3>
+        <form *ngIf="examForm" [formGroup]="examForm" (ngSubmit)="saveExam()">
+          <div class="mb-3">
+            <label for="examName" class="form-label">Exam Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="examName"
+              formControlName="ename"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="examDuration" class="form-label">Exam Duration</label>
+            <input
+              type="number"
+              class="form-control"
+              id="examDuration"
+              formControlName="eDuration"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="examTime" class="form-label">End Time</label>
+            <input
+              type="datetime-local"
+              class="form-control"
+              id="examTime"
+              [min]="todayDate"
+              formControlName="eTime"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="examTime" class="form-label">Course</label>
+            <input
+              type="text"
+              class="form-control"
+              id="examTime"
+              formControlName="eCourse"
+            />
+          </div>
+          <input
+            type="submit"
+            class="btn btn-primary"
+            value="Edit Exam"
+            [disabled]="examForm.invalid"
+          />
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+<section id="assessment" style="margin-top: 30px">
+  <div class="container mb-5">
+    <div class="row">
+      <div class="col-md-12 mt-5">
+        <ng-container *ngIf="all_Exam && all_Exam.length > 0; else noExams">
+          <div class="courses-container" *ngFor="let exam of all_Exam">
+            <div class="course">
+              <div class="course-preview">
+                <h6>Course</h6>
+                <h2>{{ exam.course.coursename }}</h2>
+              </div>
+              <div class="course-info">
+                <div class="progress-container">
+                  <div class="progress-text">
+                    <strong> Duration: </strong> {{ exam.examduration }} mins
+                  </div>
+                </div>
+                <h6>Exam</h6>
+                <h2>{{ exam.examname }}</h2>
+                <div class="exam-time">
+                  <strong> Exam End Date: </strong>
+                  {{ exam.examtime | date : "medium" }}
+                </div>
+                <button class="btn enter-exam" (click)="enterExam(exam.examid)">
+                  Enter Exam
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-template #noExams>
+          <div class="col-md-12 mt-5 text-center">
+            <img
+              src="assets/img/no_data.svg"
+              class="img-fluid image"
+              alt="no_data"
+            />
+            <h2>No Exams available.</h2>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</section>

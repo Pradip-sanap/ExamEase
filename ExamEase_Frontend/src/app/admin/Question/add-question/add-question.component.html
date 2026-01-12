@@ -1,0 +1,78 @@
+
+<nav class="breadcrumbs">
+    <a routerLink="/admin/" class="breadcrumbs__item"><i class="bi bi-house-door"></i></a> 
+    <a routerLink="/admin/question" class="breadcrumbs__item">Question</a> 
+    <span class="breadcrumbs__item active" aria-current="page">Add Question</span>  
+  </nav>
+
+<!-- Form Start -->
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Question</h6>
+                <form [formGroup]="questionForm" (ngSubmit)="onSubmit()">
+                    <div class="mb-3">
+                        <label for="question" class="form-label">Question Description</label>
+                        <textarea cols="30" rows="3" id="question" formControlName="question" class="form-control"
+                            aria-describedby="questionHelp"></textarea>
+                            <div *ngIf="questionForm.get('question')?.errors?.['maxlength']" class="invalid-feedback">
+                                Question cannot exceed 900 characters.
+                            </div>
+                    </div>
+
+                  
+
+                    <!-- Add a file input field -->
+                    <div class="mb-3">
+                        <label for="fileInput" class="form-label">Upload Image</label>
+                        <input type="file" class="form-control" id="fileInput" (change)="onFileSelected($event)">
+                    </div>
+                     
+                    <div class="mb-3">
+                        <label for="option1" class="form-label">Option 1</label>
+                        <input type="text" class="form-control" id="option1" formControlName="option1">
+                    </div>
+                    <div class="mb-3">
+                        <label for="option2" class="form-label">Option 2</label>
+                        <input type="text" class="form-control" id="option2" formControlName="option2">
+                    </div>
+                    <div class="mb-3">
+                        <label for="option3" class="form-label">Option 3</label>
+                        <input type="text" class="form-control" id="option3" formControlName="option3">
+                    </div>
+                    <div class="mb-3">
+                        <label for="option4" class="form-label">Option 4</label>
+                        <input type="text" class="form-control" id="option4" formControlName="option4">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Correct Answer</label>
+                        <select class="form-select" formControlName="ans">
+                            <option value="">Select Correct Answer</option>
+                            <option *ngFor="let option of ['Option 1', 'Option 2', 'Option 3', 'Option 4']; let i = index"
+                                [value]="i + 1">{{ option }}</option>
+                        </select>
+                    </div>
+
+                    <label value="" style="margin-bottom: 8px; display: block;">Select Difficulty Level</label>
+                    <button [class.active]="difficulty === 3" class="btn btn-outline-success" (click)="setDifficulty(3,'easy-btn')" id="easy-btn">Easy: 3
+                         
+                    </button> &nbsp;&nbsp;&nbsp;
+                    <button [class.active]="difficulty === 5" class="btn btn-outline-warning" (click)="setDifficulty(5,'medium-btn')" id="medium-btn">Medium: 5</button> &nbsp;&nbsp;&nbsp;
+                    <button [class.active]="difficulty === 8" class="btn btn-outline-danger" (click)="setDifficulty(8,'hard-btn')" id="hard-btn">Hard: 8</button>
+                    
+                    
+                     
+                    <div class="mb-3">
+                        <label class="form-label">Exam</label>
+                        <select class="form-select" formControlName="examid">
+                            <option value="">Select Exam</option> 
+                            <option *ngFor="let exam of allexams" [value]="exam.examid">{{ exam.examname }}</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Question</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

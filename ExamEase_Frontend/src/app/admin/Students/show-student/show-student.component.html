@@ -1,0 +1,62 @@
+<nav class="breadcrumbs">
+    <a routerLink="/admin/" class="breadcrumbs__item"><i class="bi bi-house-door"></i></a>  
+    <a routerLink="/admin/student" class="breadcrumbs__item">Assigning Exam</a>  
+    <span class="breadcrumbs__item active" aria-current="page">students</span>  
+  </nav>
+  
+<br>
+<br>
+
+<!-- Search -->
+<form class="d-none d-md-flex ms-4">
+    <input list="users" name="user" id="user" class="form-control border-3" style="width: 80%;" placeholder="Search User.." [(ngModel)]="searchText">
+    <datalist id="users">
+      <option *ngFor="let student of filteredStudents" [value]="student.fullName">{{ student.fullName }}</option>
+    </datalist>
+    <button class="btn btn-primary" (click)="searchStudents()"><i class="fa-solid fa-magnifying-glass"></i></button>
+</form>
+
+
+  
+ 
+
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light text-center rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0">All Students</h6>
+        </div>
+        <div class="table-responsive" *ngIf="filteredStudents && filteredStudents.length > 0">
+            <table class="table text-start align-middle table-bordered table-hover mb-0" id="studentTable">
+                <thead class="table-dark">
+                    <tr class="text-dark">
+                        <th scope="col">id</th>
+                        <th scope="col">Student </th>
+                        <th scope="col">UserName</th>
+                        <th scope="col">Email Id</th>
+                        <th scope="col">Contact No</th>
+                        <th scope="col">Select</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let student of filteredStudents;let i = index">
+                        <td>{{ i+1}}</td>
+                        <td>{{student.fullName}}</td>
+                        <td>{{student.username}}</td>
+                        <td>{{student.email}}</td>
+                        <td>{{student.phone}}</td>
+                        <td>
+                            <input class="form-check-input checkbox-cell" type="checkbox" [value]="student.userId"
+                            (change)="addStudentToSelection(student.userId)"
+                            [disabled]="isStudentAssigned(student.userId)"
+                            [ngClass]="{'disabled-checkbox': isStudentAssigned(student.userId)}"> <!-- Add ngClass to conditionally apply a CSS class -->
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div *ngIf="!allStudents || allStudents.length === 0">No students available.</div>
+        <br><br>
+        <button (click)="addStudentsToExam(examid)" id="getSelectedIdsBtn" class="btn btn-primary m-2">Add student To {{exam}}</button>
+    </div>
+</div>

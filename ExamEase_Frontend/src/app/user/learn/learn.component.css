@@ -1,0 +1,399 @@
+.navbar {
+  background-color: #2a3753;
+  padding: 15px 0;
+}
+.navbar-brand {
+  color: #ffffff;
+  font-family: "Jost", sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+.logo {
+  font-size: 30px;
+  font-family: "Jost", sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+}
+
+.navbar-nav .nav-link {
+  color: #ffffff;
+  font-size: 18px;
+  font-family: "Poppins", sans-serif; /* Changed to Poppins */
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.navbar-nav .nav-link:hover {
+  color: #47b2e4;
+}
+.nav-link.active {
+  color: #47b2e4 !important;
+}
+.navbar-toggler {
+  border-color: #ffffff;
+  background-color: #2a3753;
+}
+.navbar-toggler-icon {
+  background-color: #2a3753;
+}
+/* Centering the navbar */
+.navbar-nav {
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-item {
+  margin: 0 25px;
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 105%;
+  text-align: left;
+  left: -100%;
+  z-index: 1000;
+  background-color: #2a3753;
+  color: #fff;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0;
+}
+.dropdown-menu li {
+  padding: 0.5rem 1rem;
+}
+
+.dropdown-menu li:hover {
+  background-color: #47b2e4;
+}
+.logout {
+  cursor: pointer;
+}
+
+.dropdown-menu a {
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+}
+
+.nav-item:hover .dropdown-menu {
+  display: block;
+}
+.logo em.bi {
+  font-size: 1.7rem;
+}
+
+@media (max-width: 1200px) {
+  .logo em.bi {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-brand {
+    margin-right: auto;
+  }
+  .navbar-nav {
+    justify-content: flex-end;
+  }
+}
+
+.form-inline {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.form-inline input {
+  width: 100%;
+  max-width: 300px;
+  margin-right: 10px;
+  padding-right: 40px;
+}
+
+.form-inline .search-icon {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  border-radius: 50%;
+  border: 0;
+  background-color: #fff;
+  transform: translateY(-50%);
+  color: #000;
+  cursor: pointer;
+}
+
+.main_container1,
+.main_container2,
+.main_container3,
+.main_container0 {
+  display: flex;
+  flex-direction: column;
+  padding: 2%;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  background: whitesmoke;
+}
+
+.course {
+  margin-bottom: 1%;
+  font-size: 40px;
+  font-weight: bold;
+  font-family: "Jost", sans-serif;
+}
+
+/* underline heading start */
+.main_container0 .course,
+.main_container1 .course,
+.main_container2 .course,
+.main_container3 .course {
+  position: relative;
+}
+
+.main_container0 .course::after,
+.main_container1 .course::after,
+.main_container2 .course::after,
+.main_container3 .course::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background-color: #000;
+  transition: width 0.5s ease, left 0.5s ease;
+}
+
+.main_container0:hover .course::after,
+.main_container1:hover .course::after,
+.main_container2:hover .course::after,
+.main_container3:hover .course::after {
+  width: 100%;
+  left: 0;
+}
+
+/* underline heading end */
+.mt-50 {
+  margin-top: 50px;
+}
+
+.card_scroll_container {
+  width: 100%;
+  overflow-x: auto; /* Changed from hidden to auto */
+  cursor: grab;
+  position: relative;
+  white-space: nowrap;
+  animation: scrollAnimation 5s infinite ease; /* Apply animation */
+  /* Added fixed width */
+  width: calc(100% - 2vw);
+}
+
+.card_scroll_container::-webkit-scrollbar {
+  display: none;
+}
+
+.add_course {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  margin-left: 1.8em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add_course:hover {
+  background-color: #2d8bbe; /* Change background color on hover */
+}
+
+.sub_container {
+  display: inline-block;
+  /* Added fixed width */
+  width: 300px; /* Adjust according to your card width */
+}
+
+/* Style for the cards */
+.card {
+  display: inline-block;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.5s ease-in-out; /* Increase transition duration */
+  width: 300px;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+.card:hover {
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 0, 0, 0.1) inset; /* Increased box-shadow with rounded appearance */
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.containers {
+  padding: 20px;
+}
+
+.containers h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.containers p {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #666;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.rating em {
+  font-size: 18px;
+  margin-right: 5px;
+}
+
+.enter_course {
+  text-align: center;
+}
+
+.enter_course button {
+  background-color: #47b2e4;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.enter_course button:hover {
+  background-color: #2d8bbe;
+}
+
+/* Navigation Arrows */
+.scroll-arrow {
+  position: absolute;
+  width: 4vw;
+  height: 6vh;
+  background-color: #1f2532;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.scroll-left {
+  left: 83vw;
+}
+
+.scroll-left em,
+.scroll-right em {
+  color: white;
+  font-size: 20px;
+}
+
+.scroll-right {
+  right: 5vw;
+}
+
+.scroll-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.scroll-button.left {
+  left: 0;
+}
+
+.scroll-button.right {
+  right: 0;
+}
+/* modal */
+.form-container {
+  max-width: 420px;
+}
+
+.addcourse-input {
+  color: black;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  border-radius: 5px;
+  line-height: 22px;
+  background-color: transparent;
+  border: 2px solid #cc6666;
+  transition: all 0.3s;
+  padding: 13px;
+  margin: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  outline: 0;
+}
+
+.addcourse-textarea {
+  color: black;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  border-radius: 5px;
+  line-height: 22px;
+  background-color: transparent;
+  border: 2px solid #cc6666;
+  transition: all 0.3s;
+  padding: 13px;
+  margin: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  outline: 0;
+}
+.addcourse-dropdown {
+  color: black;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  border-radius: 5px;
+  line-height: 22px;
+  background-color: transparent;
+  border: 2px solid #cc6666;
+  transition: all 0.3s;
+  padding: 10px;
+  margin: 1rem;
+  width: 40%;
+  box-sizing: border-box;
+  outline: 0;
+}
+.modal-content {
+  width: 92%;
+}

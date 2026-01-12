@@ -1,0 +1,498 @@
+<!-- ======= Header ======= -->
+<header id="header" class="fixed-top">
+  <div class="container d-flex align-items-center">
+    <h1 class="logo me-auto"><a href="#">ExamEase</a></h1>
+
+    <nav id="navbar" class="navbar">
+      <ul>
+        <li>
+          <a class="nav-link scrollto" (click)="scrollToElement('hero')"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a class="nav-link scrollto" (click)="scrollToElement('about')"
+            >About</a
+          >
+        </li>
+        <li>
+          <a class="nav-link scrollto" (click)="scrollToElement('services')"
+            >Services</a
+          >
+        </li>
+        <li>
+          <a class="getstarted scrollto" routerLink="/user/signIn"
+            >Login / SignUp
+          </a>
+        </li>
+      </ul>
+      <em class="bi bi-list mobile-nav-toggle"></em>
+    </nav>
+    <!-- .navbar -->
+  </div>
+</header>
+<!-- End Header -->
+
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex align-items-center">
+  <div class="container">
+    <div class="row">
+      <div
+        class="col-lg-6 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-2 order-lg-1"
+        data-aos="fade-up"
+        data-aos-delay="200"
+      >
+        <h1>Conduct Online Exams & Assessment</h1>
+        <h2>Your Trust Our Motivation</h2>
+        <div class="d-flex justify-content-center justify-content-lg-start">
+          <a
+            (click)="scrollToElement('services')"
+            class="btn-get-started scrollto"
+            >Explored Now!</a
+          >
+        </div>
+      </div>
+      <div
+        class="col-lg-6 order-1 order-lg-2 hero-img"
+        data-aos="zoom-in"
+        data-aos-delay="200"
+      >
+        <img
+          src="../assets/img/hero-img.png"
+          class="img-fluid animated"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Hero -->
+
+<main id="main">
+  <!-- ======= About Us Section ======= -->
+  <section id="about" class="about">
+    <div class="container" data-aos="fade-up">
+      <div class="section-title">
+        <h2>About Us</h2>
+      </div>
+
+      <div class="row content">
+        <div class="col-lg-6">
+          <p>
+            Our mission is to provide a comprehensive platform that empowers
+            students and professionals to excel in their exams with confidence.
+            We offer a wide range of resources, including study materials,
+            practice tests, exam tips, expert guidance, and more, tailored to
+            meet the diverse needs of our users.
+          </p>
+          <p>
+            <br />
+            We continuously strive to stay ahead of the curve by leveraging the
+            latest technologies and educational trends to enhance the learning
+            experience for our users.
+          </p>
+        </div>
+        <div class="col-lg-6 pt-4 pt-lg-0">
+          <p>
+            Whether you're a student aiming to ace your college entrance exams
+            or a professional looking to advance your career through
+            certifications, ExamEase is your trusted companion on your journey
+            to success. With insight-rich reports on an individual performance ,
+            ExamEase lets you get a deeper insight into a candidate’s
+            capabilities.<br /><br />
+            Join us today and unlock your full potential! Our user-friendly
+            interface ensures seamless navigation, allowing you to focus on what
+            matters most – your preparation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End About Us Section -->
+
+  <!-- ======= Why Us Section ======= -->
+  <section id="why-us" class="why-us section-bg">
+    <div class="container-fluid" data-aos="fade-up">
+      <div class="row">
+        <div
+          class="col-lg-7 d-flex flex-column justify-content-center align-items-stretch order-2 order-lg-1"
+        >
+          <div class="content">
+            <h3 style="font-size: 50px">
+              Prepare to Excel with <strong>ExamEase</strong>
+            </h3>
+            <p>
+              Unlock your full potential and ace your exams with ExamEase. Our
+              comprehensive platform offers everything you need to succeed, from
+              learning to check your own capabilities. Whether you're a student
+              gearing up for assessments exams or a professional pursuing
+              certifications, we've got you covered. Join us today and embark on
+              a journey to exam success!
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="col-lg-5 align-items-stretch order-1 order-lg-2 img"
+          style="background-image: url('../assets/img/why-us.png')"
+          data-aos="zoom-in"
+          data-aos-delay="150"
+        >
+          &nbsp;
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Why Us Section -->
+
+  <!-- ======= Skills Section ======= -->
+  <section id="skills" class="skills">
+    <div class="container" data-aos="fade-up">
+      <div class="row">
+        <div
+          class="col-lg-6 d-flex align-items-center"
+          data-aos="fade-right"
+          data-aos-delay="100"
+        >
+          <img src="../assets/img/skills.png" class="img-fluid" alt="" />
+        </div>
+        <div
+          class="col-lg-6 pt-4 pt-lg-0 mt-5 content"
+          data-aos="fade-left"
+          data-aos-delay="100"
+        >
+          <h3 style="font-size: 50px; text-align: start">
+            Skills speak louder than words
+          </h3>
+          <p class="fst-italic">
+            We help companies develop the strongest tech teams around. We help
+            candidates sharpen their tech skills and pursue job opportunities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Skills Section -->
+
+  <!-- ======= Services Section ======= -->
+  <section id="services" class="services section-bg">
+    <div class="container" data-aos="fade-up">
+      <div class="section-title">
+        <h2>Services</h2>
+      </div>
+
+      <div class="row">
+        <div
+          class="col-xl-4 col-md-6 d-flex align-items-stretch"
+          data-aos="zoom-in"
+          data-aos-delay="100"
+        >
+          <div class="icon-box">
+            <div class="icon"><em class="bi bi-bookmark-check-fill"></em></div>
+            <h4><a href="/index">Exam Preparation Resources</a></h4>
+            <p>
+              Describe the variety of study materials available, such as
+              resources for learning, sample questions, study guides, and etc.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="col-xl-4 col-md-6 d-flex align-items-stretch mt-4 mt-xl-0"
+          data-aos="zoom-in"
+          data-aos-delay="300"
+        >
+          <div class="icon-box">
+            <div class="icon"><em class="bi bi-bookmark-check-fill"></em></div>
+            <h4><a href="/index">Exam Registration and Scheduling</a></h4>
+            <p>
+              Explain how users can register for exams directly through your
+              platform and manage their exam schedules
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="col-xl-4 col-md-6 d-flex align-items-stretch mt-4 mt-xl-0"
+          data-aos="zoom-in"
+          data-aos-delay="400"
+        >
+          <div class="icon-box">
+            <div class="icon"><em class="bi bi-bookmark-check-fill"></em></div>
+            <h4><a href="index">Performance Tracking and Analytics</a></h4>
+            <p>
+              Highlight the performance tracking features that allow users to
+              monitor their progress and identify areas for improvement
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Services Section -->
+
+  <!-- ======= Cta Section ======= -->
+  <section id="cta" class="cta">
+    <div class="container" data-aos="zoom-in">
+      <div class="row">
+        <div class="col-lg-9 text-center text-lg-start">
+          <h1 style="color: white">Start for free</h1>
+          <p>
+            If you’ve made it this far, you must be at least a little curious.
+          </p>
+          <p>Sign up and take the first step toward your goals.</p>
+        </div>
+        <div class="col-lg-3 cta-btn-container text-center">
+          <a class="cta-btn align-middle" routerLink="/user/signUp"
+            >Sign Up Now</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Cta Section -->
+
+  <!-- ======= Frequently Asked Questions Section ======= -->
+  <section id="faq" class="faq section-bg">
+    <div class="container" data-aos="fade-up">
+      <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <ul>
+          <li data-aos="fade-up" data-aos-delay="100">
+            <a
+              data-bs-toggle="collapse"
+              class="collapse"
+              data-bs-target="#faq-list-1"
+              >What is an Online Exam Portal?
+              <em class="bi bi-chevron-down"></em
+              ><em class="bx bx-chevron-up icon-close"></em
+            ></a>
+            <div
+              id="faq-list-1"
+              class="collapse show"
+              data-bs-parent=".faq-list"
+            >
+              <p>
+                An Online Exam Portal is a web-based platform that allows
+                individuals to take exams remotely over the internet. It
+                provides a convenient and flexible way for students,
+                professionals, and organizations to conduct assessments without
+                the need for physical test centers.
+              </p>
+            </div>
+          </li>
+
+          <li data-aos="fade-up" data-aos-delay="200">
+            <a
+              data-bs-toggle="collapse"
+              data-bs-target="#faq-list-2"
+              class="collapsed"
+              >Can I review my exam results on the Online Exam Portal?
+              <em class="bi bi-chevron-down"></em
+              ><em class="bx bx-chevron-up icon-close"></em
+            ></a>
+            <div id="faq-list-2" class="collapse" data-bs-parent=".faq-list">
+              <p>
+                Yes, users can typically access their exam results through their
+                account on the Online Exam Portal. Results are usually available
+                shortly after completing the exam and may include detailed
+                feedback on performance. Users can review their scores, compare
+                with passing criteria, and identify areas for improvement.
+              </p>
+            </div>
+          </li>
+
+          <li data-aos="fade-up" data-aos-delay="300">
+            <a
+              data-bs-toggle="collapse"
+              data-bs-target="#faq-list-3"
+              class="collapsed"
+              >What types of exams can I take on an Online Exam Portal?
+              <em class="bi bi-chevron-down"></em
+              ><em class="bx bx-chevron-up icon-close"></em
+            ></a>
+            <div id="faq-list-3" class="collapse" data-bs-parent=".faq-list">
+              <p>
+                Online Exam Portals support a wide range of exams, including
+                academic tests, certification exams, recruitment exams, entrance
+                exams, and more. The platform is flexible and customizable to
+                accommodate various exam formats and subjects.
+              </p>
+            </div>
+          </li>
+
+          <li data-aos="fade-up" data-aos-delay="400">
+            <a
+              data-bs-toggle="collapse"
+              data-bs-target="#faq-list-4"
+              class="collapsed"
+              >Is it secure to take exams on an Online Exam Portal?
+              <em class="bi bi-chevron-down"></em
+              ><em class="bx bx-chevron-up icon-close"></em
+            ></a>
+            <div id="faq-list-4" class="collapse" data-bs-parent=".faq-list">
+              <p>
+                Yes, Online Exam Portals employ robust security measures to
+                ensure the integrity and confidentiality of exams. Features such
+                as secure login mechanisms, encryption of data transmission,
+                randomized question pools, and proctoring tools help prevent
+                cheating and ensure a fair testing environment.
+              </p>
+            </div>
+          </li>
+
+          <li data-aos="fade-up" data-aos-delay="500">
+            <a
+              data-bs-toggle="collapse"
+              data-bs-target="#faq-list-5"
+              class="collapsed"
+              >How can I register for exams on the Online Exam Portal?<i
+                class="bi bi-chevron-down"
+              ></i
+              ><em class="bx bx-chevron-up icon-close"></em
+            ></a>
+            <div id="faq-list-5" class="collapse" data-bs-parent=".faq-list">
+              <p>
+                Users can register for exams through the Online Exam Portal by
+                creating an account, selecting the desired exam, and following
+                the registration process. Payment for exam fees, if applicable,
+                can be made securely through the portal.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- End Frequently Asked Questions Section -->
+
+  <!-- ======= Contact Section ======= -->
+  <section id="contact" class="contact">
+    <div class="container" data-aos="fade-up">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-12 d-flex align-items-stretch">
+          <div class="info">
+            <div class="address">
+              <em class="bi bi-geo-alt-fill"></em>
+              <h4>Location:</h4>
+              <p>
+                Cybage Software Pvt. Ltd. (Headquarters), Wadgaon Sheri Pune,
+                Maharashtra - 411014
+              </p>
+            </div>
+
+            <div class="email">
+              <em class="bi bi-envelope"></em>
+              <h4>Email:</h4>
+              <p>ExamEase.cybage&#64;gmail.com</p>
+            </div>
+
+            <div class="phone">
+              <em class="bi bi-phone"></em>
+              <h4>Call:</h4>
+              <p>+1 5589 55488 55s</p>
+            </div>
+
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.622211850943!2d73.90954807592782!3d18.545966668396627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c10d56b17bbd%3A0xd321708ac4d45fc8!2sCybage%20Software%20Private%20Limited!5e0!3m2!1sen!2sin!4v1708165134600!5m2!1sen!2sin"
+              frameborder="0"
+              style="border: 0; width: 100%; height: 290px"
+              allowfullscreen
+              title="cybage"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Contact Section -->
+</main>
+<!-- End #main -->
+
+<!-- ======= Footer ======= -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-3 text-center mt-5 footer-contact">
+          <h1 class="logo me-auto">EXAMEASE</h1>
+        </div>
+
+        <div class="col-lg-3 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li>
+              <em class="bi bi-chevron-right"></em>
+              <a class="scrollto" (click)="scrollToElement('hero')">Home</a>
+            </li>
+            <li>
+              <em class="bi bi-chevron-right"></em>
+              <a class="scrollto" (click)="scrollToElement('about')"
+                >About us</a
+              >
+            </li>
+            <li>
+              <em class="bi bi-chevron-right"></em>
+              <a class="scrollto" (click)="scrollToElement('services')"
+                >Services</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li>
+              <em class="bi bi-chevron-right"></em> Exam Creation & Scheduling
+            </li>
+            <li><em class="bi bi-chevron-right"></em> Performance Analysis</li>
+            <li><em class="bi bi-chevron-right"></em> Security & Proctoring</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-3 footer-links">
+          <h4>Our Social Networks</h4>
+
+          <div class="social-links mt-3">
+            <a
+              (click)="scrollToElement('hero')"
+              class="scrollto"
+              class="twitter"
+              ><em class="bi bi-twitter"></em
+            ></a>
+            <a (click)="scrollToElement('hero')" class="facebook"
+              ><em class="bi bi-facebook"></em
+            ></a>
+            <a (click)="scrollToElement('hero')" class="instagram"
+              ><em class="bi bi-instagram"></em
+            ></a>
+          </div>
+        </div>
+      </div>
+      <hr />
+    </div>
+  </div>
+
+  <div class="container footer-bottom clearfix">
+    <div class="col-md-12 text-center copyright">
+      &copy; Copyright <strong><span>ExamEase</span></strong
+      >. All Rights Reserved
+    </div>
+  </div>
+</footer>
+<!-- End Footer -->
+
+<a
+  (click)="scrollToElement('hero')"
+  class="back-to-top d-flex align-items-center justify-content-center"
+>
+  <em class="bi bi-arrow-up-short"></em>
+</a>

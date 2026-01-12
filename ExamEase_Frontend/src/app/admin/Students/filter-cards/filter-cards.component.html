@@ -1,0 +1,96 @@
+<nav class="breadcrumbs">
+    <a routerLink="/admin/" class="breadcrumbs__item"><i class="bi bi-house-door"></i></a>  
+    <span class="breadcrumbs__item active" aria-current="page">Assigning Exam</span>  
+  </nav>
+  
+<br>
+<br>
+
+<!-- Filters -->
+<div class="myfilters">
+    <a routerLink="/admin/student/details" type="button" class="btn btn-outline-primary ">
+        All
+    </a>
+</div>
+<div class="myfilters" >
+    <a (click)="refreshPage(1)" type="button" class="btn btn-outline-primary me-2" [class.active]="id == 1">
+        Pending
+    </a>
+    <a (click)="refreshPage(2)" type="button" class="btn btn-outline-primary" [class.active]="id == 2">
+        Completed
+    </a>
+</div>
+
+<hr>
+
+<div class="container mt-5 mb-3">
+    <div class="row">
+        <ng-container *ngFor="let exam of allExam">
+ 
+                <div *ngIf="exam.examtime >= '0' && id==1" class="col-md-4">
+                    <div class="card p-3 mb-2" id="liveexamCards" >
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-row align-items-center">
+                                <div class="icon"> <i class="bi bi-mortarboard-fill"></i> </div>
+                                <div class="ms-2 c-details">
+                                    <h3 class="mb-0" style="color: aqua;">{{exam.course?.coursename}}</h3> 
+                                </div>
+                            </div>
+                            <div class="badge"> <span>Exam</span> </div>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="heading">{{exam.examname}}</h3>
+                            <br>
+                            <h5 id="remaingDays">{{exam.examtime}} days Remaining</h5>
+                            <br> 
+                            <a [routerLink]="['/admin/student/assignStudent',exam.examid]" class="btn btn-primary"><i class="fa-solid fa-plus" style="color: white;"></i> &nbsp;Add Students</a>
+                            <div class="mt-3"> 
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" [style.width.%]="getProgressPercentage(exam.examid)" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <div class="mt-3"> 
+                                    <span class="text1">{{ getAssignedStudentsCount(exam.examid) }} Applied 
+                                        <span class="text1">of {{ getTotalStudentsCount(exam.examid) }} capacity</span>
+                                    </span>    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div *ngIf="exam.examtime < '0' && id==2" class="col-md-4">
+                    <div class="card p-3 mb-2" id="endexamCards" >
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-row align-items-center">
+                                <div class="icon"> <i class="bi bi-mortarboard-fill"></i> </div>
+                                <div class="ms-2 c-details">
+                                    <h3 class="mb-0" style="color: aqua;">{{exam.course?.coursename}}</h3> 
+                                </div>
+                            </div>
+                            <div class="badge"> <span>Exam</span> </div>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="heading">{{exam.examname}}</h3>
+                            <br> 
+                            <h5 id="remaingDays">Done</h5>
+                            <!-- <br> -->
+                            <h5 id="remaingDays">{{-exam.examtime}} &nbsp;Days Ago</h5>
+
+
+                            <div class="mt-3"> 
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" [style.width.%]="getProgressPercentage(exam.examid)" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <div class="mt-3"> 
+                                    <span class="text1">{{ getAssignedStudentsCount(exam.examid) }} Applied 
+                                        <span class="text1">of {{ getTotalStudentsCount(exam.examid) }} capacity</span>
+                                    </span>    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        
+    </div>
+ 
+</div>

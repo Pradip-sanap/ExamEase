@@ -1,0 +1,130 @@
+/* Additional div below breadcrumb */
+#additional-info {
+  display: flex;
+  flex-wrap: wrap;
+  border: 4px solid #fff;
+  background-color: #2a3753;
+  color: #fff;
+}
+
+.info-section {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  justify-content: right;
+}
+
+.left-info {
+  justify-content: left;
+}
+
+.right-info {
+  justify-content: right;
+  font-family: "Poppins", sans-serif;
+}
+
+.enter_button,
+.start_button {
+  background-color: hsl(127, 98%, 50%);
+  border: none;
+  color: black;
+  padding: 10px 25px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: bolder;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.enter_button:disabled {
+  background-color: gray;
+  /* Change color when disabled */
+  cursor: not-allowed;
+  /* Change cursor when disabled */
+}
+
+.right-info-data {
+  text-align: left;
+}
+
+.content-section {
+  display: none;
+}
+
+.active-content {
+  display: block;
+  /* Display the active content section */
+}
+
+@media screen and (min-width: 768px) {
+  .navbar-list {
+    margin-right: 30px;
+  }
+
+  .vertical-divider {
+    display: inline-block;
+  }
+
+  .breadcrumbs__item {
+    padding: 0.75em 0.5em;
+  }
+
+  #additional-info .info-section {
+    width: 50%;
+    text-align: center;
+  }
+
+  #additional-info .info-section:last-child {
+    margin-top: 0;
+  }
+}
+
+#gi_div {
+  border: 5px solid #ccc;
+  padding: 20px;
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+.gi_div {
+  display: flexbox;
+}
+
+.gi_div_left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  /* Center the content horizontally */
+  align-items: center;
+  /* Center the content vertically */
+}
+
+.gi_div_right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  /*Center the content horizontally*/
+  align-items: right;
+  /* Center the content vertically  */
+}
+
+.gi_left {
+  text-align: left;
+  /* Center the text horizontally */
+}
+
+.gi_right {
+  margin-top: 10%;
+  text-align: left;
+  /* text-align: center; Center the text horizontally */
+}
+
+.gi_right_imp {
+  border: 1px solid lightgray;
+  margin-top: 10%;
+  background-color: lightgray;
+  text-align: left;
+}

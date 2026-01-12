@@ -1,0 +1,140 @@
+<app-navbar></app-navbar>
+<section>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card">
+          <h2 class="card-header title">Your Profile</h2>
+          <div class="card-body">
+            <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+              <div class="mb-3">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="fullName"
+                  formControlName="fullName"
+                  readonly="true"
+                />
+              </div>
+              <div
+                *ngIf="
+                  profileForm.get('fullName')?.invalid &&
+                  profileForm.get('fullName')?.touched
+                "
+              >
+                <div
+                  *ngIf="profileForm.get('fullName')?.errors && profileForm.get('fullName')?.errors?.['required']"
+                  class="span_error"
+                >
+                  FullName is required
+                </div>
+                <div
+                  *ngIf="profileForm.get('fullName')?.errors && profileForm.get('fullName')?.errors?.['pattern']"
+                  class="span_error"
+                >
+                  Invalid FullName format
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="username"
+                  formControlName="username"
+                />
+              </div>
+              <div
+                *ngIf="
+                  profileForm.get('username')?.invalid &&
+                  profileForm.get('username')?.touched
+                "
+              >
+                <div
+                  *ngIf="profileForm.get('username')?.errors && profileForm.get('username')?.errors?.['required']"
+                  class="span_error"
+                >
+                  Username is required
+                </div>
+                <div
+                  *ngIf="profileForm.get('username')?.errors && profileForm.get('username')?.errors?.['pattern']"
+                  class="span_error"
+                >
+                  Invalid Username format
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  formControlName="email"
+                  readonly="true"
+                />
+              </div>
+              <div
+                *ngIf="
+                  profileForm.get('email')?.invalid &&
+                  profileForm.get('email')?.touched
+                "
+              >
+                <div
+                  *ngIf="profileForm.get('email')?.errors && profileForm.get('email')?.errors?.['required']"
+                  class="span_error"
+                >
+                  Email is required
+                </div>
+                <div
+                  *ngIf="profileForm.get('email')?.errors && profileForm.get('email')?.errors?.['pattern']"
+                  class="span_error"
+                >
+                  Invalid email format
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="phone"
+                  formControlName="phone"
+                />
+              </div>
+              <div
+                *ngIf="
+                  profileForm.get('phone')?.invalid &&
+                  profileForm.get('phone')?.touched
+                "
+              >
+                <div
+                  *ngIf="profileForm.get('phone')?.errors && profileForm.get('phone')?.errors?.['required']"
+                  class="span_error"
+                >
+                  Phone is required
+                </div>
+                <div
+                  *ngIf="profileForm.get('phone')?.errors && profileForm.get('phone')?.errors?.['pattern']"
+                  class="span_error"
+                >
+                  Invalid Phone format
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="btn solid"
+                [disabled]="profileForm.invalid"
+              >
+                Update
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<app-footer></app-footer>

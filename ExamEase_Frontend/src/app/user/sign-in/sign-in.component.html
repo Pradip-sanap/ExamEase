@@ -1,0 +1,98 @@
+<div class="container">
+  <div class="forms-container">
+    <div class="signin-signup">
+      <form
+        [formGroup]="signInForm"
+        id="signInForm"
+        class="sign-in-form"
+        (ngSubmit)="signIn()"
+      >
+        <h2 class="title">Sign In</h2>
+        <div class="input-field">
+          <em class="fas fa-user"></em>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Email"
+            required
+            autocomplete="off"
+          />
+          <div
+            *ngIf="
+              signInForm.get('email')?.invalid &&
+              signInForm.get('email')?.touched
+            "
+          >
+            <div
+              *ngIf="signInForm.get('email')?.errors && signInForm.get('email')?.errors?.['required']"
+              class="span_error"
+            >
+              Email is required
+            </div>
+            <div
+              *ngIf="signInForm.get('email')?.errors && signInForm.get('email')?.errors?.['pattern']"
+              class="span_error"
+            >
+              Invalid email format
+            </div>
+          </div>
+        </div>
+        <div class="input-field">
+          <em class="fas fa-lock"></em>
+          <input
+            type="password"
+            id="loginPassword"
+            formControlName="password"
+            placeholder="Password"
+            autocomplete="off"
+          />
+          <div
+            *ngIf="
+              signInForm.get('password')?.invalid &&
+              signInForm.get('password')?.touched
+            "
+          >
+            <div
+              *ngIf="signInForm.get('password')?.errors && signInForm.get('password')?.errors?.['required']"
+              class="span_error"
+            >
+              Password is required
+            </div>
+            <div
+              *ngIf="signInForm.get('password')?.errors && signInForm.get('password')?.errors?.['pattern']"
+              class="span_error"
+            >
+              Invalid Password format
+            </div>
+          </div>
+        </div>
+        <div
+          class="g-recaptcha"
+          data-sitekey="6LePQqEpAAAAALdGqcrwbtkVurwCt_yHQdPtys0z"
+        ></div>
+        <a routerLink="/user/forgotPassword" class="forgetPswd"
+          >Forget Password?</a
+        >
+        <input type="submit" value="Login" class="btn solid" />
+        <div
+          *ngIf="signInForm.get('email')?.errors && signInForm.get('email')?.errors?.['invalid']"
+          class="error"
+        >
+          Invalid Email or Password
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="panels-container">
+    <div class="panel left-panel">
+      <div class="content">
+        <h3>New here?</h3>
+        <p>Get on board to start the journey!</p>
+        <button class="btn transparent" id="sign-up-btn">
+          <a routerLink="/user/signUp" class="content">Sign Up</a>
+        </button>
+      </div>
+      <img src="assets/img/svg1.svg" class="image" alt="" />
+    </div>
+  </div>
+</div>

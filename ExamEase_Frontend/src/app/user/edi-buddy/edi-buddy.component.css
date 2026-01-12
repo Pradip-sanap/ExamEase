@@ -1,0 +1,97 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  margin-top: 13vh;
+}
+.card {
+  max-width: 900px;
+  margin: 40px auto;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.card-header {
+  font-family: "Jost", sans-serif;
+  font-size: 1.2rem;
+  background-color: #2a3753;
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+}
+.card-body {
+  padding: 20px;
+}
+textarea {
+  width: 99%;
+  height: 500px;
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 20px;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  resize: vertical;
+  background-color: #2a3753;
+}
+h3 {
+  font-family: "Jost", sans-serif;
+  font-size: 35px;
+  background-color: #2a3753;
+  text-align: center;
+  color: #fff;
+  border-radius: 15px;
+}
+select {
+  width: 20%;
+  padding: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 45px;
+  background-color: #2a3753;
+  color: #fff;
+}
+option {
+  width: 20%;
+  padding: 10px;
+  font-size: 20px;
+  border: 1px solid #ccc;
+  border-radius: 45px;
+  background-color: #2a3753;
+  color: #fff;
+}
+
+#output {
+  font-weight: bolder;
+  color: lime;
+  border-radius: 15px;
+  background-color: #2a3753;
+  padding-left: 20px;
+  font-size: 20px;
+  font-family: "Poppins", sans-serif;
+  border-top: 1px solid #ccc;
+}
+
+.btn {
+  width: 20%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 45px;
+  background-color: #2a3753;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 1.5rem;
+}
+
+.btn:hover {
+  background-color: #3f5cb4;
+  color: #fff;
+}

@@ -1,0 +1,30 @@
+<app-breadcrumbs></app-breadcrumbs>
+<!-- Additional info below breadcrumb -->
+<div id="additional-info">
+  <div class="info-section left-info">
+    <div class="left-info-data">
+      <h4 style="font-weight: bolder; font-family: Jost, sans-serif">
+        <em class="fa fa-clipboard" aria-hidden="true"></em>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        {{ examName }}
+      </h4>
+      <hr style="border: 1px solid hsl(225, 100%, 58%)" />
+      <h4 style="font-weight: bolder; font-family: Jost, sans-serif">
+        <em class="fa fa-clock" aria-hidden="true"></em>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        {{ examDuration }} minutes
+      </h4>
+    </div>
+  </div>
+  <div class="info-section right-info">
+    <div class="right-info-data">
+      <p>
+        <input id="agree_check" class="agree_check" type="checkbox" #agreeCheckbox [(ngModel)]="agreeChecked" />
+        I agree to the Privacy Policy and Terms of Use of EXAMEASE
+      </p>
+      <button class="enter_button" (click)="startTest()" [disabled]="!agreeChecked">
+        Enter the test
+      </button>
+    </div>
+  </div>
+</div>

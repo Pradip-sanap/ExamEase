@@ -1,0 +1,53 @@
+.card {
+  margin: 80px auto;
+}
+
+.title {
+  font-family: "Jost", sans-serif;
+  font-size: 2.2rem;
+  background-color: #2a3753;
+  color: #fff;
+  margin-bottom: 10px;
+}
+label {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+}
+
+input[type="text"],
+[type="email"] {
+  background: none;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #091e5c;
+  border-radius: 55px;
+  font-family: "Poppins", sans-serif;
+}
+
+.btn {
+  width: 150px;
+  background-color: #2a3753;
+  border: none;
+  outline: none;
+  height: 49px;
+  border-radius: 49px;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.btn:hover {
+  background-color: #3f5cb4;
+  color: #fff;
+}
+.span_error {
+  color: red;
+  font-size: 13px;
+  font-weight: bolder;
+  margin-bottom: 10px;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1;
+}

@@ -1,0 +1,35 @@
+<app-navbar></app-navbar>
+<section>
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h1>EdiBuddy</h1>
+      </div>
+      <div class="card-body" [formGroup]="ediBuddy">
+        <textarea
+          formControlName="code"
+          id="code"
+          rows="10"
+          cols="80"
+          placeholder="Code Here !..."
+        ></textarea>
+        <select formControlName="language" id="language">
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+          <option value="python">Python</option>
+        </select>
+        <button type="button" class="btn solid" (click)="compileCode()">
+          Compile
+        </button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h3>Output</h3>
+        <div id="output" [innerHTML]="output"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<app-footer></app-footer>

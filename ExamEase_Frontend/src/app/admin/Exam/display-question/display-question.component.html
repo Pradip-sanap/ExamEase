@@ -1,0 +1,77 @@
+
+<nav class="breadcrumbs">
+  <a routerLink="/admin/" class="breadcrumbs__item"><i class="bi bi-house-door"></i></a>
+  <a routerLink="/admin/exam" class="breadcrumbs__item">Exam</a> 
+  <span class="breadcrumbs__item active" aria-current="page">Questions</span>  
+</nav>
+ 
+
+<br>
+<br>
+
+<a  [routerLink]="['/admin/exam/']" class="btn btn-primary"><i class="fa-solid fa-arrow-left-long"></i>&nbsp;Back</a>
+<div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow mycard"> 
+          <div class="card-body">
+            <h5 class="card-title">Add Question Manualy</h5>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <a [routerLink]="['/admin/question/addQuestion']" class="btn mybtn "><i class="fa-solid fa-book-open"></i>&nbsp;Manual</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow mycard"> 
+          <div class="card-body">
+            <h5 class="card-title">Add Question From ExamEase Library</h5>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <a [routerLink]="['/admin/exam/questionLibrary',examid]" class="btn  mybtn"><i class="fa-solid fa-book-bookmark"></i>&nbsp;Library</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow mycard"> 
+          <div class="card-body">
+            <h5 class="card-title">Add Question From Excel sheet</h5>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <a  [routerLink]="['/admin/question/excelsheet',examid]" class="btn  mybtn"><i class="fa-solid fa-file-csv"></i>&nbsp;Excel Sheet</a>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+ 
+<hr>
+
+
+  <!-- -------------Question List----------------------- -->
+  <div class="container" >
+    <div style="background-color: rgb(94 180 222);  border-radius: 40px; text-align: center; ">
+      <h2 style="color: #412be2; ">All Questions</h2>  
+  </div>
+    <div class="question" style="color: white;" *ngFor="let question of allQuestions; let i = index">
+        <h4>
+          Question {{i+1}}: {{question.question}} <span>[Marks: {{question.marks}}]</span>  
+        </h4>
+        <div *ngIf="question.imageName != null" class="mb-2">
+          <img [src]="'assets/image/Questions/' + question.imageName" alt="question" width="100%"> 
+        </div>
+        <ol type="">
+            <li class="option1"> <label for="q1_a">{{question.option1}}</label></li>
+            <li class="option2"><label for="q1_b">{{question.option2}}</label></li>
+            <li class="option3"><label for="q1_c">{{question.option3}}</label></li>
+            <li class="option4"><label for="q1_d">{{question.option4}}</label></li>
+        </ol>
+        <p class="correct-answer " style="display: inline-block; ">Correct Answer: {{question.ans}}</p>
+        <a style="float: right;" [routerLink]="['/admin/exam/deleteQuestion',question.questionid,examid]" type="button" class="btn btn-danger m-2"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+
+</div>
+  

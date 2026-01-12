@@ -1,0 +1,148 @@
+<app-navbar></app-navbar>
+<div class="problem-header" *ngIf="codingQuestions">
+  <div class="title-panel">
+    <div class="title">{{ codingQuestions.question }}</div>
+    <br />
+  </div>
+  <div class="sub-header">
+    <div class="item">
+      <i class="bi bi-bookmark"></i>
+      <div class="label">&nbsp;{{ codingQuestions.questionid }}</div>
+    </div>
+    <div class="item">
+      <i class="bi bi-bullseye"></i>
+      <div class="label">&nbsp;48%</div>
+    </div>
+    <div class="item">
+      <i class="bi bi-card-checklist"></i>
+      <div class="label">&nbsp;Medium</div>
+    </div>
+  </div>
+</div>
+
+<div class="details">
+  <div class="tabs">
+    <div class="tab active">Details</div>
+  </div>
+</div>
+
+<div class="split-view">
+  <div class="split-pane flex">
+    <div class="pane-left">
+      <div class="problem-details" *ngIf="codingQuestions">
+        <div>
+          <div class="title">Problem</div>
+          <div class="description">
+            <p>
+              {{ codingQuestions.problem }}
+            </p>
+            <div class="subTitle">
+              <u><strong>Input Format:</strong></u>
+            </div>
+
+            <p>
+              {{ codingQuestions.inputFormat }}
+            </p>
+
+            <div class="subTitle">
+              <u><strong>Output Format:</strong></u>
+            </div>
+
+            <p>
+              {{ codingQuestions.outputFormat }}
+            </p>
+            <div class="subTitle">
+              <u><strong>Constraint:</strong></u>
+            </div>
+            <p>
+              {{ codingQuestions.constraints }}
+            </p>
+
+            <div class="subTitle">
+              <u><strong>Sample Input:</strong></u>
+            </div>
+            <p>{{ codingQuestions.input }}</p>
+            <div class="subTitle">
+              <u><strong>Sample Output:</strong></u>
+            </div>
+            <p>{{ codingQuestions.output }}</p>
+            <div class="card">
+              <div class="card-body">
+                <h3>Your Output</h3>
+                <div id="output" [innerHTML]="output"></div>
+              </div>
+            </div>
+            <!-- <div class="subTitle">
+                <u><strong>Your Output:</strong></u>
+              </div>
+              <p [innerHTML]="output"></p> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pane-right">
+      <div class="editor-split-pane">
+        <div class="container">
+          <div class="card">
+            <div class="card-body" [formGroup]="ediBuddy">
+              <div *ngIf="codingQuestions">
+                <input type="hidden" formControlName="codingQuestion" />
+              </div>
+              <textarea
+                formControlName="code"
+                id="code"
+                rows="10"
+                cols="80"
+                placeholder="Code Here !..."
+              ></textarea>
+              <select formControlName="language" id="language">
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="java">Java</option>
+              </select>
+              <button type="button" class="btn solid" (click)="compileCode()">
+                Compile
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3>Test Cases</h3>
+              <div class="test-cases">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>SrNo.</th>
+                      <th>Input</th>
+                      <th>Expected Output</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="let testCase of testCases; let i = index"
+                      class="test-case"
+                    >
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ testCase.input }}</td>
+                      <td>{{ testCase.output }}</td>
+                      <td>
+                        <span *ngIf="testCase.passed; else failed">
+                          <i class="bi bi-check-circle-fill text-success"></i>
+                          Passed
+                        </span>
+                        <ng-template #failed>
+                          <i class="bi bi-x-circle-fill text-danger"></i> Failed
+                        </ng-template>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

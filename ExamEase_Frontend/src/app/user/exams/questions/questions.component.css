@@ -1,0 +1,322 @@
+/* /* exam bar */
+.container {
+  width: 100%;
+}
+h2 {
+  font-family: "Jost", sans-serif;
+  font-weight: bolder;
+  text-transform: uppercase;
+}
+
+.container-fluid {
+  position: sticky;
+  top: 0;
+  background-color: #2a3753;
+  color: white;
+  text-align: center;
+  height: 8vh;
+  z-index: 1000;
+}
+
+.countdown {
+  font-family: "Jost", sans-serif;
+  padding: 10px;
+  align-items: center;
+  font-size: 2em;
+  color: #fff;
+}
+
+.countdown span {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  background-color: #fe4646;
+  border-radius: 5px;
+  margin: 0 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  animation: countdown-animation 1.2s infinite alternate;
+}
+
+/* Animation */
+@keyframes countdown-animation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+h5 {
+  font-size: 1rem;
+  margin: 0;
+  margin-top: 10px;
+}
+
+.end_test_btn {
+  background-color: #00df0f;
+  border: none;
+  color: black;
+  padding: 10px 25px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: bolder;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+@media (min-width: 576px) {
+  .container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .countdown {
+    margin: 5px;
+    padding: 5px;
+  }
+
+  .end_test_btn {
+    margin: 5px;
+  }
+}
+
+/* Sidebar Styles */
+#sidebar {
+  min-width: 25%;
+  max-width: 25%;
+  background-color: #2a3753;
+  color: #fff;
+  font-family: "Jost", sans-serif;
+  transition: all 0.3s;
+  position: relative;
+}
+
+#sidebar.active {
+  .custom-menu {
+    margin-right: -50px;
+  }
+}
+
+#sidebar h1 {
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-size: 20px;
+
+  .logo {
+    color: #000;
+    display: block;
+    padding: 10px 30px;
+    background: #2f89fc;
+    /* Logo background color */
+  }
+}
+
+#sidebar ul.components {
+  padding: 0;
+}
+
+#fullscreenModal {
+  backdrop-filter: blur(8px);
+}
+
+#sidebar ul li {
+  font-size: 16px;
+
+  a {
+    padding: 15px 30px;
+    display: block;
+    color: #fff;
+    font-size: 1.4rem;
+    border-bottom: 1px solid #fff;
+    text-decoration: none;
+
+    &:hover {
+      color: black;
+      background: #97d7fd;
+      border-bottom: 1px solid #2f89fc;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  #sidebar.active {
+    margin-left: 0;
+  }
+
+  .custom-menu {
+    margin-right: -60px !important;
+    top: 10px !important;
+  }
+}
+
+@media (max-width: 425px) {
+  #sidebar {
+    visibility: hiddem;
+    display: none;
+  }
+}
+
+.list-unstyled {
+  position: -webkit-sticky;
+  /* Safari */
+  position: sticky;
+  top: 0;
+}
+
+.selected {
+  border: 2px solid #007bff;
+  /* Add your desired styling for the selected card */
+  background-color: #f0f0f0;
+  /* Example background color */
+}
+
+.custom-menu {
+  display: inline-block;
+  position: absolute;
+  top: 10px;
+  right: 0;
+  margin-right: -50px;
+  transition: 0.3s;
+
+  .btn {
+    &.btn-primary {
+      background: transparent;
+      border-color: transparent;
+
+      em {
+        color: black;
+        font-size: 24px;
+      }
+
+      &:hover,
+      &:focus {
+        background: transparent !important;
+        border-color: transparent !important;
+      }
+    }
+  }
+}
+
+a[data-toggle="collapse"] {
+  position: relative;
+}
+
+#sidebarCollapse span {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+#content {
+  width: 100%;
+  padding: 0;
+  min-height: 100vh;
+  transition: all 0.3s;
+  font-family: "Poppins", sans-serif;
+  background-color: #f8ffff;
+}
+h3 {
+  font-family: "Jost", sans-serif;
+  color: #2a3753;
+}
+.quest {
+  font-size: 1.2rem;
+}
+
+/* ... (Other styles from style.scss) ... */
+.subscribe-form .form-control {
+  background: lighten(#2f89fc, 5%);
+}
+
+/* Additional styles for question and options section */
+.question-section {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #fcf8ff;
+}
+
+.card {
+  margin-bottom: 20px;
+  background-color: #fff;
+  color: #2a3753;
+}
+
+.card-body {
+  position: relative;
+  cursor: pointer;
+}
+
+.card-body input[type="radio"] {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.card:hover {
+  background-color: #c6e7ff;
+  color: #000;
+}
+#spanId{
+  color: #00d2ff;
+}
+
+@keyframes blink-animation {
+  to {
+    visibility: hidden;
+  }
+}
+
+.card-clickable {
+  text-decoration: none;
+  color: #333;
+  /* Set your desired text color */
+}
+
+.card-clickable:hover {
+  background-color: #f8f9fa;
+  /* Set your desired hover background color */
+}
+
+.card-clickable .card-body {
+  padding: 20px;
+  /* Adjust padding as needed */
+}
+
+@media (min-width: 576px) {
+  .container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .countdown {
+    margin: 5px;
+    padding: 5px;
+  }
+
+  .end_test_btn {
+    margin: 5px;
+  }
+}
+
+.swal2-popup {
+  font-size: 1.2rem;
+}
+
+.swal2-title {
+  font-size: 1.5rem;
+}
+
+.swal2-html {
+  font-size: 1rem;
+}

@@ -1,0 +1,67 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 20px;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+table th,
+table td {
+  padding: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+table th {
+  background-color: #2a3753;
+  font-size: 20px;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-family: "Jost", sans-serif;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: rgb(227, 228, 255);
+}
+
+table tbody tr:hover {
+  background-color: #c6e7ff;
+}
+
+.btn {
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 5px;
+}
+
+.btn-success {
+  background-color: rgb(88 217 117 / 36%);
+  color: #039e56;
+  border: none;
+
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 5px;
+}
+
+.btn-danger {
+  background-color: #e47d7d75;
+  color: #da414f;
+  border: none;
+
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 5px;
+}

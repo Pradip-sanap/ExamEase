@@ -1,0 +1,82 @@
+<nav class="breadcrumbs">
+    <a routerLink="/admin/" class="breadcrumbs__item"><i class="bi bi-house-door"></i></a>  
+    <span class="breadcrumbs__item active" aria-current="page">Student Result</span>  
+  </nav>
+  
+<br>
+<br>
+
+<!-- Filters -->
+<div class="myfilters">
+    <a routerLink="/admin/result" type="button" class="btn btn-outline-primary active">
+        All
+    </a>
+</div>
+<div class="myfilters" *ngFor="let exam of allExams">
+    <a [routerLink]="['/admin/result/filter',exam.examid]" type="button" class="btn btn-outline-primary">
+        {{exam.examname}}
+    </a>
+</div>
+
+<hr>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h4 class="mb-4">Result:</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered  table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col">No.</th>
+                                <th scope="col">User</th>
+                                <th scope="col">Exam</th>
+                                <th scope="col">Marks Obtain</th>
+                                <th scope="col">Total Marks</th>
+                                <th scope="col">Percentage</th>
+                                <th scope="col">Grade</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Remarks</th>
+
+                            </tr>
+                        </thead> 
+                        <tbody>
+                            <tr *ngFor="let res of allResult" >
+                            <!-- <ng-container *ngIf="res.status=='Pass'"  > -->
+                                <td scope="row"  >{{ res.resultid }}</td>
+                                <td >{{ res.studentname }}</td>
+                                <td >{{ res.examname }}</td>
+                                <td >{{ res.marksobtained }}</td>
+                                <td >{{ res.totalmarks }}</td>
+                                <td >{{ res.percentage }}%</td>
+                                <td >{{ res.grade }}</td>
+                                <td ><span [ngClass]="{
+                                    'btn btn-success': res.status == 'Pass',
+                                    'btn btn-danger': res.status == 'Fail'
+                                  }">{{ res.status }}</span></td>
+                                <td  id="status">{{ res.remarks }}</td> 
+                            <!-- </ng-container> -->
+
+                            <!-- <ng-container *ngIf="res.status=='Fail'" >
+                                <td scope="row" style="background-color: rgb(247, 115, 33);" >{{ res.resultid }}</td>
+                                <td style="background-color: rgb(247, 115, 33);">{{ res.studentname }}</td>
+                                <td style="background-color: rgb(247, 115, 33);">{{ res.examname }}</td>
+                                <td style="background-color: rgb(247, 115, 33);">{{ res.marksobtained }}</td>
+                                <td style="background-color: rgb(247, 115, 33);">{{ res.totalmarks }}</td>
+                                <td style="background-color: rgb(247, 115, 33);">{{ res.percentage }}%</td>
+                                <td style="background-color: rgb(247, 115, 33);">{{ res.grade }}</td>
+                                <td style="background-color: rgb(247, 115, 33);">{{ res.status }}</td>
+                                <td id="status" style="background-color: rgb(247, 115, 33);">{{ res.remarks }}</td> 
+                            </ng-container> -->
+                            
+                            </tr>
+                          </tbody>
+                        
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

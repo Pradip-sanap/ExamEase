@@ -1,0 +1,66 @@
+<app-breadcrumbs></app-breadcrumbs>
+<!-- General Instruction Content Section -->
+<div id="gi_div" class="content-section gi_div">
+  <div class="gi_div_left">
+    <div class="gi_left">
+      <div class="mb-5">
+        <h4>General instructions</h4>
+        <hr
+          style="
+            height: 2px;
+            border-width: 0;
+            color: lightgray;
+            background-color: gray;
+          "
+        />
+        <ul>
+          <li>Test duration: {{ examDuration }} min.</li>
+          <!-- ${examDuration} -->
+          <li>Ensure that you have logged in with your account only .</li>
+          <li>After clicking End test all answers will be submitted.</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h4>Question-specific Instructions - Programming</h4>
+        <hr
+          style="
+            height: 2px;
+            border-width: 0;
+            color: lightgray;
+            background-color: gray;
+          "
+        />
+        <ul>
+          <li>Avoid copying as it is disabled.</li>
+          <li>Review and verify what you are ticking.</li>
+          <li>Before Submitting please recheck each question individually.</li>
+          <li>Adhere to the honor code; no cheating or plagiarism.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="gi_div_right">
+    <div class="gi_right">
+      <a class="start_button" routerLink="/user/exams/questions">Start Test</a>
+
+      <div class="gi_right_imp">
+        <h3 class="mb-3">
+          <em class="bi bi-lightbulb-fill glowing-bulb"></em>Important:
+          Proctoring Instructions
+        </h3>
+        <ol>
+          <li>
+            Exam will start at full screen don't exit the full screen it will be
+            noted in plagiarism .
+          </li>
+          <li>Nothing can be copied and pasted from any external sources.</li>
+          <li>
+            Don't dare to switch tabs otherwise exam will be submitted
+            automatically.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <!-- Add your content here -->
+</div>

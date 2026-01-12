@@ -1,0 +1,216 @@
+<div
+  class="modal fade"
+  id="fullscreenModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="fullscreenModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="fullscreenModalLabel">ExamEase</h5>
+      </div>
+      <div class="modal-body">
+        <p>
+          ExamEase will open this page in full screen for proctoring Purpose
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="openFullScreen()"
+        >
+          Yes, Open Full Screen
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Exam Bar -->
+<div class="container-fluid text-white">
+  <div>
+    <h2 class="display-8 mx-4 mb-0">Java</h2>
+  </div>
+  <div class="countdown">
+    <div>
+      <span id="hours">00</span>
+      :
+      <span id="minutes">00</span>
+      :
+      <span id="seconds">00</span>
+    </div>
+  </div>
+  <div>
+    <button class="m-0 end_test_btn" id="submitTest" (click)="endTest()">
+      End test
+    </button>
+  </div>
+</div>
+
+<div id="questions_id" class="content-section questions_id">
+  <div id="contentWrapper">
+    <div class="wrapper d-flex align-items-stretch">
+      <nav id="sidebar" class="active">
+        <ul class="list-unstyled components mb-5">
+          <ng-container
+            *ngIf="questions && questions.length > 0; else noQuestions"
+          >
+            <ng-container *ngFor="let question of questions; let i = index">
+              <li>
+                <a
+                  [id]="'#' + question.questionid"
+                  class="d-flex justify-content-between align-items-center"
+                  (click)="loadQuestionContent(question.questionid)"
+                  [attr.data-questionid]="question.questionid"
+                >
+                  <span>Question {{ i + 1 }}</span>
+                  <span class="badge bg-success d-none d-md-inline"
+                    >+{{ question.marks }} points</span
+                  >
+                </a>
+              </li>
+            </ng-container>
+            <li class="total-info">
+              <span id="spanId" class="navbar-text mx-3">
+                Total Questions:
+                <span id="totalQuestions">{{ questions.length }} |</span> Total
+                Score: <span id="totalMarks">{{ calculateTotalMarks() }}</span>
+              </span>
+            </li>
+          </ng-container>
+          <ng-template #noQuestions>
+            <li>No questions available</li>
+          </ng-template>
+        </ul>
+      </nav>
+      <!-- Page Content -->
+      <div id="questionContentContainer"></div>
+      <div id="content" class="p-4 p-md-5 pt-5">
+        <!-- Iterate through the list of questions -->
+        <ng-container *ngFor="let question of questions; let i = index">
+          <div
+            class="question-section mt-4"
+            id="question_{{ question.questionid }}"
+          >
+            <h3 class="mb-4">
+              Question {{ i + 1 }} (Max Score: {{ question.marks }})
+            </h3>
+            <hr />
+            <p class="quest">{{ question.question }}</p>
+            <div *ngIf="question.imageName != null" class="mb-2">
+              <img
+                [src]="'assets/image/Questions/' + question.imageName"
+                alt="question"
+                width="100%"
+              />
+            </div>
+            <!-- Hidden elements -->
+            <span id="myExamId" style="display: none; visibility: hidden">{{
+              examId
+            }}</span>
+            <span id="myUserId" style="display: none; visibility: hidden">{{
+              userId
+            }}</span>
+            <span
+              id="correctAns{{ i }}"
+              style="display: none; visibility: hidden"
+              >{{ question.ans }}</span
+            >
+            <span
+              id="question_Marks{{ i }}"
+              style="display: none; visibility: hidden"
+              >{{ question.marks }}</span
+            >
+
+            <div class="row">
+              <!-- Options -->
+
+              <!-- Card 1 -->
+              <div class="col-md-6">
+                <div
+                  class="card option-card"
+                  id="option1_card"
+                  (click)="selectCard(question.questionid, 1)"
+                >
+                  <div class="card-body">
+                    <h5 class="card-title">1)</h5>
+                    <p class="card-text">{{ question.option1 }}</p>
+                    <input
+                      type="radio"
+                      id="option1"
+                      [name]="'selectedOption_' + i"
+                      [value]="1"
+                      [checked]="question.selectedOption === 1"
+                    />
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="col-md-6">
+                <div
+                  class="card option-card"
+                  id="option2_card"
+                  (click)="selectCard(question.questionid, 2)"
+                >
+                  <div class="card-body">
+                    <h5 class="card-title">2)</h5>
+                    <p class="card-text">{{ question.option2 }}</p>
+                    <input
+                      type="radio"
+                      id="option2"
+                      [name]="'selectedOption_' + i"
+                      [value]="2"
+                      [checked]="question.selectedOption === 2"
+                    />
+                  </div>
+                </div>
+              </div>
+              <!-- Card 3 -->
+              <div class="col-md-6">
+                <div
+                  class="card option-card"
+                  id="option3_card"
+                  (click)="selectCard(question.questionid, 3)"
+                >
+                  <div class="card-body">
+                    <h5 class="card-title">3)</h5>
+                    <p class="card-text">{{ question.option3 }}</p>
+                    <input
+                      type="radio"
+                      id="option3"
+                      [name]="'selectedOption_' + i"
+                      [value]="3"
+                      [checked]="question.selectedOption === 3"
+                    />
+                  </div>
+                </div>
+              </div>
+              <!-- Card 4 -->
+              <div class="col-md-6">
+                <div
+                  class="card option-card"
+                  id="option4_card"
+                  (click)="selectCard(question.questionid, 4)"
+                >
+                  <div class="card-body">
+                    <h5 class="card-title">4)</h5>
+                    <p class="card-text">{{ question.option4 }}</p>
+                    <input
+                      type="radio"
+                      id="option4"
+                      [name]="'selectedOption_' + i"
+                      [value]="4"
+                      [checked]="question.selectedOption === 4"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

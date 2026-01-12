@@ -1,0 +1,229 @@
+<div class="formdiv">
+  <form (ngSubmit)="submitFeedback()" [formGroup]="feedbackForm">
+    <div class="wrapper">
+      <div class="heading">
+        Your test is submitted successfully!
+
+        <hr />
+        <div class="rateExp">Rate Your Experience</div>
+      </div>
+      <div class="star_main">
+        <div class="main_content">
+          <div class="content1">
+            <div class="content">Clarity of questions</div>
+            <div class="rate-box1">
+              <input
+                type="radio"
+                formControlName="clarity_of_questions"
+                name="clarity_of_questions"
+                id="star15"
+                value="5"
+              />
+              <label class="clarity_of_questions" for="star15"></label>
+              <input
+                type="radio"
+                formControlName="clarity_of_questions"
+                name="clarity_of_questions"
+                id="star14"
+                value="4"
+              />
+              <label class="clarity_of_questions" for="star14"></label>
+              <input
+                type="radio"
+                formControlName="clarity_of_questions"
+                name="clarity_of_questions"
+                id="star13"
+                value="3"
+              />
+              <label class="clarity_of_questions" for="star13"></label>
+              <input
+                type="radio"
+                formControlName="clarity_of_questions"
+                name="clarity_of_questions"
+                id="star12"
+                value="2"
+              />
+              <label class="clarity_of_questions" for="star12"></label>
+              <input
+                type="radio"
+                formControlName="clarity_of_questions"
+                name="clarity_of_questions"
+                id="star11"
+                value="1"
+              />
+              <label class="clarity_of_questions" for="star11"></label>
+            </div>
+          </div>
+          <div class="content2">
+            <div class="content">Usability of Test Interface</div>
+            <div class="rate-box2">
+              <input
+                type="radio"
+                name="test_interface"
+                formControlName="test_interface"
+                id="star25"
+                value="5"
+              />
+              <label class="test_interface" for="star25"></label>
+              <input
+                type="radio"
+                name="test_interface"
+                formControlName="test_interface"
+                id="star24"
+                value="4"
+              />
+              <label class="test_interface" for="star24"></label>
+              <input
+                type="radio"
+                name="test_interface"
+                formControlName="test_interface"
+                id="star23"
+                value="3"
+              />
+              <label class="test_interface" for="star23"></label>
+              <input
+                type="radio"
+                name="test_interface"
+                formControlName="test_interface"
+                id="star22"
+                value="2"
+              />
+              <label class="test_interface" for="star22"></label>
+              <input
+                type="radio"
+                name="test_interface"
+                formControlName="test_interface"
+                id="star21"
+                value="1"
+              />
+              <label class="test_interface" for="star21"></label>
+            </div>
+          </div>
+          <div class="content3">
+            <div class="content">Assessment Proctoring</div>
+            <div class="rate-box3">
+              <input
+                type="radio"
+                name="code_editor"
+                formControlName="code_editor"
+                id="star35"
+                value="5"
+              />
+              <label class="code_editor" for="star35"></label>
+              <input
+                type="radio"
+                name="code_editor"
+                formControlName="code_editor"
+                id="star34"
+                value="4"
+              />
+              <label class="code_editor" for="star34"></label>
+              <input
+                type="radio"
+                name="code_editor"
+                formControlName="code_editor"
+                id="star33"
+                value="3"
+              />
+              <label class="code_editor" for="star33"></label>
+              <input
+                type="radio"
+                name="code_editor"
+                formControlName="code_editor"
+                id="star32"
+                value="2"
+              />
+              <label class="code_editor" for="star32"></label>
+              <input
+                type="radio"
+                name="code_editor"
+                formControlName="code_editor"
+                id="star31"
+                value="1"
+              />
+              <label class="code_editor" for="star31"></label>
+            </div>
+          </div>
+          <div class="content4">
+            <div class="content">Fairness of skill assessment</div>
+            <div class="rate-box4">
+              <input
+                type="radio"
+                name="skill_assessment"
+                formControlName="skill_assessment"
+                id="star45"
+                value="5"
+              />
+              <label class="skill_assessment" for="star45"></label>
+              <input
+                type="radio"
+                name="skill_assessment"
+                formControlName="skill_assessment"
+                id="star44"
+                value="4"
+              />
+              <label class="skill_assessment" for="star44"></label>
+              <input
+                type="radio"
+                name="skill_assessment"
+                formControlName="skill_assessment"
+                id="star43"
+                value="3"
+              />
+              <label class="skill_assessment" for="star43"></label>
+              <input
+                type="radio"
+                name="skill_assessment"
+                formControlName="skill_assessment"
+                id="star42"
+                value="2"
+              />
+              <label class="skill_assessment" for="star42"></label>
+              <input
+                type="radio"
+                name="skill_assessment"
+                formControlName="skill_assessment"
+                id="star41"
+                value="1"
+              />
+              <label class="skill_assessment" for="star41"></label>
+            </div>
+          </div>
+          <div class="text_area">
+            <textarea
+              cols="30"
+              rows="6"
+              placeholder="Tell us about your experience!"
+              name="comments"
+              formControlName="comments"
+            ></textarea>
+          </div>
+          <hr style="border: 1px solid lawngreen" />
+          <div class="help_section">
+            <div class="help_us">
+              Help us build a better assessment platform
+            </div>
+            <hr style="border: 1px solid lawngreen" />
+            <div class="help_content">
+              We are committed to creating an inclusive assessment process. In
+              order to track the effectiveness of our assessments across a
+              diverse set of candidates, we would like to understand how you
+              identify yourself.
+            </div>
+          </div>
+        </div>
+        <div class="submit">
+          <button
+            type="submit"
+            class="submit-btn"
+            [class.pointer-cursor]="feedbackForm.valid"
+            [disabled]="!isFormValid()"
+            [ngClass]="{ 'valid-form': isFormValid() }"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

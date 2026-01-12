@@ -1,0 +1,10 @@
+.disabled-checkbox {
+    opacity: 0.5; /* Reduce opacity to indicate disabled state */
+    cursor: not-allowed; /* Change cursor to not-allowed */
+    background-color: rgb(131, 114, 114); /* Change background color to lightgray */
+    
+}
+
+.checkbox-cell{
+    border: 1px solid black;
+}

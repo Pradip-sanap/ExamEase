@@ -1,0 +1,192 @@
+<div class="container">
+  <div class="forms-container">
+    <div class="signin-signup">
+      <form
+        [formGroup]="signUpForm"
+        (ngSubmit)="signUpForm.valid && onSubmit()"
+        id="signUpForm"
+        class="sign-up-form"
+      >
+        <h2 class="title">Sign Up</h2>
+
+        <div class="input-field">
+          <em class="fas fa-star"></em>
+          <input
+            type="text"
+            id="fullName"
+            formControlName="fullName"
+            placeholder="Full Name"
+            required
+            autocomplete="off"
+          />
+          <div
+            *ngIf="
+              signUpForm.get('fullName')?.touched &&
+              signUpForm.get('fullName')?.errors
+            "
+          >
+            <div
+              *ngIf="signUpForm.get('fullName')?.errors?.['required']"
+              class="span_error"
+            >
+              Fullname is Required
+            </div>
+            <div
+              *ngIf="signUpForm.get('fullName')?.errors?.['pattern']"
+              class="span_error"
+            >
+              Invalid Format For Name
+            </div>
+          </div>
+        </div>
+        <div class="input-field">
+          <em class="fas fa-user"></em>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            placeholder="Username"
+            required
+            autocomplete="off"
+          />
+          <div
+            *ngIf="
+              signUpForm.get('username')?.invalid &&
+              signUpForm.get('username')?.touched
+            "
+          >
+            <div
+              *ngIf="signUpForm.get('username')?.errors && signUpForm.get('username')?.errors?.['required']"
+              class="span_error"
+            >
+              Username is required
+            </div>
+            <div
+              *ngIf="signUpForm.get('username')?.errors && signUpForm.get('username')?.errors?.['pattern']"
+              class="span_error"
+            >
+              Invalid Username format
+            </div>
+          </div>
+        </div>
+        <div class="input-field">
+          <em class="fas fa-envelope"></em>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="Email"
+            required
+            autocomplete="off"
+          />
+          <div
+            *ngIf="
+              signUpForm.get('email')?.invalid &&
+              signUpForm.get('email')?.touched
+            "
+          >
+            <div
+              *ngIf="signUpForm.get('email')?.errors && signUpForm.get('email')?.errors?.['required']"
+              class="span_error"
+            >
+              Email is required
+            </div>
+            <div
+              *ngIf="signUpForm.get('email')?.errors && signUpForm.get('email')?.errors?.['pattern']"
+              class="span_error"
+            >
+              Invalid email format
+            </div>
+          </div>
+        </div>
+        <div class="input-field">
+          <em class="fas fa-phone-volume"></em>
+          <input
+            type="number"
+            id="phone"
+            formControlName="phone"
+            placeholder="Phone"
+            pattern="[0-9]{10}"
+            required
+            autocomplete="off"
+          />
+          <div
+            *ngIf="
+              signUpForm.get('phone')?.invalid &&
+              signUpForm.get('phone')?.touched
+            "
+          >
+            <div
+              *ngIf="signUpForm.get('phone')?.errors && signUpForm.get('phone')?.errors?.['required']"
+              class="span_error"
+            >
+              Phone is required
+            </div>
+            <div
+              *ngIf="signUpForm.get('phone')?.errors && signUpForm.get('phone')?.errors?.['pattern']"
+              class="span_error"
+            >
+              Invalid Phone format
+            </div>
+          </div>
+        </div>
+        <div class="input-field">
+          <em class="fas fa-lock"></em>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="Password"
+            required
+            autocomplete="off"
+          />
+          <div
+            *ngIf="
+              signUpForm.get('password')?.invalid &&
+              signUpForm.get('password')?.touched
+            "
+          >
+            <div
+              *ngIf="signUpForm.get('password')?.errors && signUpForm.get('password')?.errors?.['required']"
+              class="span_error"
+            >
+              Password is required
+            </div>
+            <div
+              *ngIf="signUpForm.get('password')?.errors && signUpForm.get('password')?.errors?.['pattern']"
+              class="span_error"
+            >
+              Invalid Password format
+            </div>
+          </div>
+        </div>
+        <br />
+
+        <input
+          type="submit"
+          value="Sign Up"
+          class="btn solid"
+          [disabled]="signUpForm.invalid"
+        />
+        <div
+          *ngIf="signUpForm.get('email')?.errors && signUpForm.get('email')?.errors?.['emailExists']"
+          class="error"
+        >
+          Email already exists
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="panels-container">
+    <div class="panel left-panel">
+      <div class="content">
+        <h3>One of us?</h3>
+        <p>Make it work! Make it right! Make it fast!</p>
+        <button class="btn transparent" id="sign-in-btn">
+          <a routerLink="/user/signIn" class="content">Sign in</a>
+        </button>
+      </div>
+      <img src="assets/img/svg1.svg" class="image" alt="" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<app-navbar></app-navbar>
+<section id="hero" class="d-flex align-items-center">
+  <div class="container">
+    <div class="row">
+      <div
+        class="col-lg-6 order-2 order-lg-1 hero-img"
+        data-aos="zoom-in"
+        data-aos-delay="200"
+      >
+        <img
+          src="/assets/img/dashboard.svg"
+          width="90%"
+          class="img-fluid animated"
+          alt=""
+        />
+      </div>
+      <div
+        class="col-lg-6 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-1 order-lg-2"
+        data-aos="fade-up"
+        data-aos-delay="200"
+      >
+        <h1>
+          Welcome to ExamEase <span>{{ fullName }}</span
+          >!
+        </h1>
+        <h2>How are you today?</h2>
+        <div class="d-flex justify-content-center justify-content-lg-start">
+          <a routerLink="/user/exams" class="btn-get-started scrollto"
+            >View Assessments</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr
+  style="border: none; height: 3px; background-color: darkblue; margin: 20px 0"
+/>
+
+<section id="services" class="services section-bg">
+  <div class="container" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Summary</h2>
+    </div>
+
+    <div class="row">
+      <div class="col-xl-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+        <div class="icon-box">
+          <h4>Pending Exams</h4>
+          <h2>{{ pendingexam }}</h2>
+        </div>
+      </div>
+
+      <div
+        class="col-xl-4 col-md-6 mt-4 mt-xl-0"
+        data-aos="zoom-in"
+        data-aos-delay="300"
+      >
+        <div class="icon-box">
+          <h4>Exams Appeared</h4>
+          <h2>{{ examappeared }}</h2>
+        </div>
+      </div>
+
+      <div
+        class="col-xl-4 col-md-6 mt-4 mt-xl-0"
+        data-aos="zoom-in"
+        data-aos-delay="400"
+      >
+        <div class="icon-box">
+          <h4>Performance in Exams</h4>
+          <h2>{{ performance }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="cta">
+  <div class="container" data-aos="zoom-in">
+    <div class="row">
+      <div class="col-lg-9 text-center text-lg-start">
+        <h1 style="color: white">Wanna Practice Coding & Compile your Code?</h1>
+        <p>
+          "Get ready to race through your code and practice Coding with
+          ExamEase!"
+        </p>
+      </div>
+      <div class="col-lg-3 cta-btn-container text-center">
+        <a class="cta-btn align-middle" routerLink="/user/mock">Code Now!</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services section-bg">
+  <div class="container" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Analysis</h2>
+      <div class="row justify-content-center">
+        <div class="col-xl-5 col-md-5" data-aos="zoom-in" data-aos-delay="100">
+          <ngx-charts-bar-vertical
+            [view]="view"
+            [results]="barChartData"
+            [gradient]="gradient"
+            [xAxis]="showXAxis"
+            [yAxis]="showYAxis"
+            [legend]="showLegend"
+            [legendPosition]="legendPosition.Right"
+            [showXAxisLabel]="showXAxisLabel"
+            [showYAxisLabel]="showYAxisLabel"
+            [xAxisLabel]="xAxisLabel"
+            [yAxisLabel]="yAxisLabel"
+            [scheme]="colorScheme"
+          >
+          </ngx-charts-bar-vertical>
+        </div>
+        <div class="col-1 m-5"></div>
+        <div
+          class="col-xl-5 col-md-5 m-1"
+          data-aos="zoom-in"
+          data-aos-delay="100"
+        >
+          <ngx-charts-pie-chart
+            [view]="view"
+            [scheme]="colorScheme"
+            [results]="pieChartData"
+            [gradient]="gradient"
+            [explodeSlices]="false"
+            [doughnut]="false"
+          >
+          </ngx-charts-pie-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<app-footer></app-footer>

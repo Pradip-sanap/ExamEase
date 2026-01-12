@@ -1,0 +1,94 @@
+<nav class="breadcrumbs">
+  <a routerLink="/admin/" class="breadcrumbs__item"
+    ><i class="bi bi-house-door"></i
+  ></a>
+  <span class="breadcrumbs__item active" aria-current="page">Question</span>
+</nav>
+
+<br />
+<br />
+
+<!-- Content Start -->
+<div class="content">
+  <!-- Filters -->
+  <div class="myfilters">
+    <a
+      routerLink="/admin/question"
+      type="button"
+      class="btn btn-outline-primary"
+      [class.active]="examid == null"
+    >
+      All
+    </a>
+  </div>
+  <div class="myfilters" *ngFor="let exam of allExams">
+    <a
+      (click)="loadQuestions(exam.examid)"
+      type="button"
+      class="btn btn-outline-primary"
+      [class.active]="examid == exam.examid"
+    >
+      {{ exam.examname }}
+    </a>
+  </div>
+
+  <hr />
+
+  <!-- button  -->
+  <a
+    routerLink="/admin/question/addQuestion"
+    type="button"
+    class="btn btn-primary m-2"
+    ><i class="fa-solid fa-plus"></i> &nbsp;Add Questions</a
+  >
+
+  <div class="container">
+    <div
+      style="
+        background-color: rgb(94 180 222);
+        border-radius: 40px;
+        text-align: center;
+      "
+    >
+      <h2 style="color: #412be2">All Questions</h2>
+    </div>
+    <div
+      class="question"
+      style="color: white"
+      *ngFor="let question of allQuestions; let i = index"
+    >
+      <h4>
+        {{ i + 1 }}:
+        <span
+          [innerHTML]="replaceNewlines(question.question)"
+          style="color: white"
+        ></span>
+        <span>[Marks: {{ question.marks }}]</span>
+        <a
+          [routerLink]="['/admin/question/delete', question.questionid]"
+          type="button"
+          class="btn btn-outline-danger m-2"
+          ><i class="fa-solid fa-trash"></i>&nbsp;Delete</a
+        >
+      </h4>
+      <div *ngIf="question.imageName != null" class="mb-2">
+        <img [src]="'/assets/image/Questions/' + question.imageName" alt="" />
+      </div>
+      <ol type="">
+        <li class="option1">
+          <label for="q1_a">{{ question.option1 }}</label>
+        </li>
+        <li class="option2">
+          <label for="q1_b">{{ question.option2 }}</label>
+        </li>
+        <li class="option3">
+          <label for="q1_c">{{ question.option3 }}</label>
+        </li>
+        <li class="option4">
+          <label for="q1_d">{{ question.option4 }}</label>
+        </li>
+      </ol>
+      <p class="correct-answer">Correct Answer: {{ question.ans }}</p>
+    </div>
+  </div>
+</div>

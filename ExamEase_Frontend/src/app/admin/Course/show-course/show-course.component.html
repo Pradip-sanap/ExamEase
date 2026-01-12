@@ -1,0 +1,99 @@
+<nav class="breadcrumbs">
+  <a routerLink="/admin/" class="breadcrumbs__item"
+    ><i class="bi bi-house-door"></i
+  ></a>
+  <span class="breadcrumbs__item active" aria-current="page">Course</span>
+</nav>
+
+<br />
+<br />
+
+<a
+  routerLink="/admin/course/addCourse"
+  type="button"
+  class="btn btn-primary m-2"
+  ><i class="fa-solid fa-plus"></i> &nbsp;Add Courses</a
+>
+
+<div class="tableAndCardView">
+  <a (click)="changeView('table')" [class.active]="cardView==false" type="button" class="btn btn-outline-info m-2" >
+    <i class="fa-solid fa-table-list"></i> &nbsp;Table
+  </a>
+  <a (click)="changeView('cards')" [class.active]="cardView==true"  type="button" class="btn btn-outline-info m-2" >
+    <i class="fa-solid fa-rug"></i> &nbsp;Cards
+  </a>
+</div>
+
+
+<div class="container-fluid pt-4 px-4" *ngIf="cardView==false">
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="bg-light rounded h-100 p-4">
+        <h3 class="mb-4">Courses:</h3>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Course Name</th>
+                <th scope="col">Course description</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody *ngFor="let course of courses; let i = index">
+              <tr>
+                <td scope="col">{{ i + 1 }}</td>
+                <td scope="col">{{ course.coursename }}</td>
+                <td scope="col">{{ course.coursedescription }}</td>
+                <td scope="col">
+                  <a
+                    [routerLink]="['/admin/course/edit', course.courseid]"
+                    type="button"
+                    class="btn btn-outline-success m-2"
+                    ><i class="fa-solid fa-pen-to-square"></i>&nbsp;Edit</a
+                  >
+                  <a
+                    [routerLink]="['/admin/course/delete', course.courseid]"
+                    type="button"
+                    class="btn btn-outline-danger m-2"
+                    ><i class="fa-solid fa-trash"></i>&nbsp;Delete</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+<div class="card-container d-flex flex-wrap" *ngIf="cardView==true">
+  <div class="card mx-2 mb-3" *ngFor="let course of courses; let i = index">
+    <div class="card-count-container">
+      <div class="card-count">{{ i + 1 }}</div>
+    </div>
+
+    <div class="card-content">
+      <h2>{{ course.coursename }}</h2>
+      <hr />
+      <p>{{ course.coursedescription }}</p>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+      <a
+        [routerLink]="['/admin/course/edit', course.courseid]"
+        type="button"
+        class="btn btn-secondary m-2"
+        >Edit</a
+      >
+      <a
+        [routerLink]="['/admin/course/delete', course.courseid]"
+        type="button"
+        class="btn btn-danger m-2"
+        >Delete</a
+      >
+    </div>
+  </div>
+</div>

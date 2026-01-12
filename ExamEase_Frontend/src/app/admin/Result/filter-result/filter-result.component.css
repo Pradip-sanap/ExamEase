@@ -1,0 +1,30 @@
+.myfilters {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.btn-success {
+  background-color: rgb(88 217 117 / 36%);
+  color: #039e56;
+  border: none;
+
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 5px;
+}
+
+.btn-danger {
+  background-color: #e47d7d75;
+  color: #da414f;
+  border: none;
+
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 5px;
+}

@@ -1,0 +1,78 @@
+/* general-instruction.component.css */
+#gi_div {
+  border: 5px solid #ccc;
+  padding: 20px;
+  margin-top: 0;
+  box-sizing: border-box;
+  display: flex;
+  font-family: "Poppins", sans-serif;
+  background-color: #2a3753;
+  color: #fff;
+}
+
+.gi_div_left {
+  flex: 1;
+  /* Set flex to 1 to occupy available space */
+  display: flex;
+  justify-content: flex-start;
+  /* Align content to the start (left) */
+  align-items: center;
+  /* Center the content vertically */
+}
+
+li {
+  color: lawngreen;
+  margin-bottom: 5px;
+}
+
+.gi_div_right {
+  flex: 1;
+  /* Set flex to 1 to occupy available space */
+  display: flex;
+  justify-content: flex-end;
+  /* Align content to the end (right) */
+  align-items: center;
+  /* Center the content vertically */
+}
+h4 {
+  font-size: 40px;
+  font-family: "Jost", sans-serif;
+}
+
+.gi_left {
+  text-align: left;
+  /* Center the text horizontally */
+}
+
+.gi_right {
+  margin-top: 10%;
+  text-align: left;
+  /* text-align: center; Center the text horizontally */
+}
+
+.gi_right_imp {
+  border: 1px solid lightgray;
+  margin-top: 10%;
+  text-align: left;
+}
+
+.enter_button,
+.start_button {
+  background-color: hsl(127, 98%, 50%);
+  border: none;
+  color: black;
+  padding: 10px 25px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: bolder;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.glowing-bulb {
+  font-size: 1.7rem;
+  margin: 10px;
+  color: #f8d615;
+}

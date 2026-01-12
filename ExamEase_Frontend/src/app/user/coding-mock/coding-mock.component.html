@@ -1,0 +1,46 @@
+<app-navbar></app-navbar>
+<div class="container main">
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let mock of codingMocks">
+      <div class="card he-card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-3">
+              <img
+                src="assets\img\mock_interview.svg"
+                alt=""
+                class="img-fluid"
+              />
+            </div>
+            <div class="col-9">
+              <h5 class="card-title he-card-title">{{ mock.mockname }}</h5>
+              <p class="card-text he-card-text">{{ mock.mockdescription }}</p>
+            </div>
+            <hr />
+            <div class="row justify-content-between align-items-center">
+              <div class="col-auto">
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'badge-success': mock.mockdifficulty === 'Easy',
+                    'badge-warning': mock.mockdifficulty === 'Medium',
+                    'badge-danger': mock.mockdifficulty === 'Hard'
+                  }"
+                  >{{ mock.mockdifficulty }}</span
+                >
+              </div>
+              <div class="col-auto">
+                <a
+                  class="btn btn-primary he-btn"
+                  (click)="startTest(mock.mockid)"
+                  >Code Now</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

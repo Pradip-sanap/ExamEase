@@ -1,0 +1,197 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Potta+One&display=swap");
+
+@media (max-width: 992px) {
+  html {
+    font-size: 60px;
+  }
+}
+form:hover {
+  transform: translateY(-10px);
+}
+
+body {
+  min-height: 100vh;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f0f0;
+}
+
+.heading {
+  text-align: center;
+  font-family: "Jost", sans-serif;
+  text-transform: uppercase;
+  font-weight: bolder;
+  color: lawngreen;
+}
+.heading .rateExp {
+  color: #fff;
+}
+
+.wrapper {
+  width: 28rem;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center align items horizontally */
+  gap: 0.3rem;
+  border-radius: 0.4rem;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.8);
+  background-color: #2a3753;
+}
+.formdiv {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin-top: 8vh;
+}
+
+.content1,
+.content3,
+.content2,
+.content4 {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5vh;
+}
+
+.content {
+  line-height: 3;
+  color: #fff;
+  text-align: left;
+  flex: 1;
+}
+
+.main_content {
+  gap: 3.5rem;
+}
+
+.rate-box1,
+.rate-box2,
+.rate-box3,
+.rate-box4 {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.1rem;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: right;
+}
+.rate-box1 input,
+.rate-box2 input,
+.rate-box3 input,
+.rate-box4 input {
+  display: none;
+}
+
+.rate-box1 input:hover ~ .clarity_of_questions:before,
+.rate-box2 input:hover ~ .test_interface:before,
+.rate-box3 input:hover ~ .code_editor:before,
+.rate-box4 input:hover ~ .skill_assessment:before {
+  color: rgba(255, 204, 51, 0.5);
+}
+.rate-box1 input:active + .clarity_of_questions:before,
+.rate-box2 input:active + .test_interface:before,
+.rate-box3 input:active + .code_editor:before,
+.rate-box4 input:active + .skill_assessment:before {
+  transform: scale(0.9);
+}
+.rate-box1 input:checked ~ .clarity_of_questions:before,
+.rate-box2 input:checked ~ .test_interface:before,
+.rate-box3 input:checked ~ .code_editor:before,
+.rate-box4 input:checked ~ .skill_assessment:before {
+  color: gold;
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3),
+    -3px -3px 8px rgba(255, 255, 255, 0.8);
+}
+.rate-box1 .clarity_of_questions:before,
+.rate-box2 .test_interface:before,
+.rate-box3 .code_editor:before,
+.rate-box4 .skill_assessment:before {
+  content: "★";
+  display: inline-block;
+  font-family: "Potta One", cursive;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #0000;
+  background-color: #aaa;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition: all 0.03s;
+}
+
+.valid-form .pointer-cursor {
+  cursor: context-menu;
+}
+
+/* Adjust existing CSS */
+.valid-form .submit-btn {
+  background-color: lawngreen;
+}
+.text_area {
+  padding: 0.3rem;
+}
+.help_us {
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+  text-align: center;
+}
+.help_section {
+  text-align: left;
+  justify-content: left;
+}
+.help_content {
+  margin-top: 1em;
+  font-size: 15px;
+  text-align: justify;
+  color: #fff;
+}
+
+.text_area textarea {
+  border: none;
+  resize: none;
+  width: 100%;
+  padding: 0.2rem;
+  color: #000000;
+  font-family: inherit;
+  line-height: 1.5;
+  border-radius: 0.2rem;
+  box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 8px rgba(255, 255, 255, 0.897);
+}
+.text_area textarea::placeholder {
+  color: #aaa;
+}
+.text_area textarea:focus {
+  outline-color: lawngreen;
+}
+
+.submit {
+  padding: 0.8rem;
+}
+.submit-btn {
+  padding: 0.6rem 0.6rem;
+  width: 30%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 0;
+  font-size: 0.8rem;
+  font-weight: bolder;
+  border-radius: 20px;
+  background-color: lawngreen;
+  transition: all 0.2s;
+}
+.submit-btn:disabled {
+  background-color: rgba(149, 255, 175, 0.8);
+  cursor: not-allowed;
+}
+.submit-btn:active {
+  transform: translate(2px, 2px);
+}

@@ -1,0 +1,53 @@
+<app-navbar></app-navbar>
+
+<section>
+  <div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+      <div class="col-12">
+        <div class="bg-light rounded h-100 p-4">
+          <h4 class="mb-4">Result</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Exam</th>
+                  <th scope="col">Marks Obtained</th>
+                  <th scope="col">Total Marks</th>
+                  <th scope="col">Percentage</th>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Remarks</th>
+                  <th scope="col">Status</th>
+
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="results && results.length === 0">
+                  <td colspan="7">No results available.</td>
+                </tr>
+                <tr *ngFor="let result of results">
+                  <td>{{ result.examname }}</td>
+                  <td>{{ result.marksobtained }}</td>
+                  <td>{{ result.totalmarks }}</td>
+                  <td [ngClass]="{
+                      'text-success': result.percentage >= 50,
+                      'text-danger': result.percentage < 50
+                    }">
+                    {{ result.percentage }}%
+                  </td>
+                  <td>{{ result.grade }}</td>
+                  <td>{{ result.remarks }}</td>
+                  <td>
+                    <span [ngClass]="{
+                        'btn btn-success': result.status === 'Pass',
+                        'btn btn-danger': result.status === 'Fail'
+                      }">{{ result.status }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
